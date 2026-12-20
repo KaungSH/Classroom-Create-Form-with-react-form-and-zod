@@ -1,0 +1,82 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body.app-body {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--page-bg, #171c28);
+  color: var(--text-primary);
+}
+
+/* #root must stretch so .app-shell / layout fills body.app-body */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.app-content-wrapper {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-layout-row {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  height: 100%;
+  margin: 0;
+}
+
+.app-sidebar-column {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+
+.app-sidebar-column .app-sidebar {
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 100%;
+  border-right: 0;
+}
+
+.app-main-content {
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 24px 24px 36px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.app-footer {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.82rem;
+}
